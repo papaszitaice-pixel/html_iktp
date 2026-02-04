@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Táblázatszerkesztés</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#eef2f3;
+}
+header{
+    background:#2c3e50;
+    color:white;
+    padding:50px;
+    text-align:center;
+    font-size:36px;
+}
+.tabs{
+    display:flex;
+    justify-content:center;
+    background:#34495e;
+}
+.tab{
+    color:white;
+    padding:15px 30px;
+    cursor:pointer;
+}
+.tab.active{
+    background:#1abc9c;
+    font-weight:bold;
+}
+.content{
+    display:flex;
+    justify-content:center;
+    padding:30px;
+}
+.tab-content{
+    display:none;
+    width:85%;
+    max-width:1000px;
+}
+.tab-content.active{display:block;}
+
+.card{
+    background:white;
+    margin-bottom:25px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,.1);
+    text-align:center;
+}
+
+table{
+    margin:15px auto;
+    border-collapse:collapse;
+}
+td,th{
+    border:1px solid black;
+    padding:8px;
+}
+
+input{
+    padding:6px;
+    width:70%;
+}
+.correct{border:2px solid green;}
+.wrong{border:2px solid red;}
+
+pre{
+    background:#eee;
+    padding:10px;
+    text-align:left;
+    overflow:auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>Táblázatszerkesztés</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="openTab(0)">Alapok</div>
+    <div class="tab" onclick="openTab(1)">Dizájn</div>
+    <div class="tab" onclick="openTab(2)">Kérdések</div>
+    <div class="tab" onclick="openTab(3)">Gyakorlás</div>
+</div>
+
+<div class="content">
+
+<!-- ALAPOK -->
+<div class="tab-content active">
+
+<div class="card">
+<h2>Táblázat alap elemei</h2>
+
+<p><b>table</b> – a táblázat egésze</p>
+<p><b>tr</b> – sor</p>
+<p><b>td</b> – cella</p>
+<p><b>th</b> – fejléc cella</p>
+<p><b>caption</b> – cím</p>
+
+<pre>
+&lt;table&gt;
+  &lt;caption&gt;Osztály&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Név&lt;/th&gt;
+    &lt;th&gt;Jegy&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Anna&lt;/td&gt;
+    &lt;td&gt;5&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+</pre>
+
+<table>
+<caption>Osztály</caption>
+<tr><th>Név</th><th>Jegy</th></tr>
+<tr><td>Anna</td><td>5</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Listák</h2>
+
+<p><b>ul</b> – rendezetlen lista</p>
+<ul>
+<li>alma</li><li>körte</li>
+</ul>
+
+<p><b>ol</b> – rendezett lista</p>
+<ol>
+<li>első</li><li>második</li>
+</ol>
+
+<p><b>li</b> – lista elem</p>
+<p><b>dl</b> – magyarázat lista</p>
+<p><b>dt</b> – elmagyarázott elem</p>
+<p><b>dd</b> – a magyarázat</p>
+</div>
+
+</div>
+
+<!-- DIZÁJN -->
+<div class="tab-content">
+
+<div class="card">
+<h2>Dizájn elemek</h2>
+
+<pre>
+table{
+ border:1px solid black;
+ border-collapse:collapse;
+}
+td{
+ text-align:center;
+}
+</pre>
+
+<table>
+<tr><th colspan="2">colspan példa</th></tr>
+<tr><td>A</td><td>B</td></tr>
+</table>
+
+<p><b>colspan</b> – oszlop cellák összevonása</p>
+<p><b>border: 1px solid black</b> – szegély</p>
+<p><b>border-collapse</b> – szegélyek egyesítése</p>
+<p><b>rowspan</b> – sor cellák összevonása</p>
+<p><b>box-shadow</b> – árnyék a táblázatnak</p>
+<p><b>border-radius</b> – lekerekített sarkok (csak akkor jó ha a border-collapse értéke separate)</p>
+</div>
+
+</div>
+
+<!-- KÉRDÉSEK -->
+<div class="tab-content">
+
+<div class="card">
+<h2>Automatikus ellenőrzés</h2>
+
+<p>1. Melyik tag hozza létre a táblázatot?</p>
+<input data-answer="table" oninput="check(this)">
+
+<p>2. Melyik tag a fejléc cella?</p>
+<input data-answer="th" oninput="check(this)">
+
+<p>3. Melyik tulajdonság vonja össze a cellákat?</p>
+<input data-answer="colspan" oninput="check(this)">
+
+<p>4. Melyik tag ad címet a táblázatnak?</p>
+<input data-answer="caption" oninput="check(this)">
+
+<p>5. Melyik lista számozott?</p>
+<input data-answer="ol" oninput="check(this)">
+</div>
+
+</div>
+
+<!-- GYAKORLÁS -->
+<div class="tab-content">
+
+<div class="card">
+<h2>1. feladat</h2>
+<p>5x3 as táblázat, szegély legyen pontozott, a cím legyen dőlt!</p>
+<img src="Képernyőkép 2026-01-13 181028 másolata.png">
+</div>
+
+<div class="card">
+<h2>2. feladat</h2>
+<p>2x5 az első 2 oszlop címe legyen egybe és legyen ugyan az, a szegély legyen 2 px és kék!</p>
+<img src="Képernyőkép 2026-01-13 180951 másolata.png">
+</div>
+
+
+</div>
+
+</div>
+
+<script>
+function openTab(i){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+document.querySelectorAll('.tab')[i].classList.add('active');
+document.querySelectorAll('.tab-content')[i].classList.add('active');
+}
+
+function check(input){
+if(input.value.toLowerCase()===input.dataset.answer){
+input.className="correct";
+}else{
+input.className="wrong";
+}
+}
+</script>
+
+</body>
+</html>

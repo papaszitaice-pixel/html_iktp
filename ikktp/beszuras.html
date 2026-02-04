@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beszúrás</title>
+    <style>
+        body{
+            margin: 0;
+            background-color: #eef2f3;
+        }
+        .elso{
+            background-color: #2c3e50;
+            text-align: center;
+            padding:50px;
+            font-size: 36px;
+            color: white;
+        }
+        .masodik{
+            font-size: large;
+            margin: 25px;
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 6px 15px rgba(0,0,0,.1);
+            text-align:center;
+            
+        }
+        .tabs{
+            display:flex;
+            justify-content:center;
+            background:#34495e;
+        }
+        .tab{
+            color:white;
+            padding:15px 30px;
+            cursor:pointer;
+        }
+        .tab.active{
+            background:#1abc9c;
+            font-weight:bold;
+        }
+        .content{
+            display:flex;
+            justify-content:center;
+            padding:30px;
+        }
+        .tab-content{
+            display:none;
+            width:85%;
+            max-width:1000px;
+        }
+        .tab-content.active{display:block;}
+        a:link{
+            color: #1abc9c;
+            background-color: transparent;
+            text-decoration: none;
+        }
+        a:hover{
+            color: #18806b;
+            background-color: transparent;
+            text-decoration: none;
+        }
+        a:visited{
+            color: #165043;
+            background-color: transparent;
+            text-decoration: none;;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="elso" id="B1">Linkek/képek beszúrása</header>
+    <div class="tabs">
+    <div class="tab active" onclick="openTab(0)">Linkek</div>
+    <div class="tab" onclick="openTab(1)">képek</div>
+    </div>
+
+    <div class="content">
+    
+    <div class="tab-content active">
+    <header class="masodik">
+        <h2><b>Alapok</b><hr><br></h2>
+        <p style="text-align: left;"><b>a</b> - megjelöli, hogy ez egy link</p>
+        <p style="text-align: left;"><b>href="url"</b> - a link céljának megjelölése</p>
+        <p style="text-align: left;"><b>target (_blank/_self)</b> - megjelöli hogy hová nyissa meg a linket</p>
+        <p style="text-align: left;"><b>title</b> - szöveget ír ki ha a kurzor a linkre megy</p>
+    </header>
+
+    <header class="masodik">
+        <h2>Extra lehetőségek</h2><hr>
+        <p style="text-align: left;">gomb készítés --> button onclick="document.location"='url'"</p>
+        <button onclick="document.location='https://www.w3schools.com/html/html_links.asp'">Gomb bemutató</button>
+        <p style="text-align: left;">link képpel --> a tegbe:href="default.asp img src="kép.png"</p>
+        <a href="https://www.w3schools.com/html/tryit.asp?filename=tryhtml_links_image" target="_blank"><img src="img/pelda.png" width="500px"></a>
+        <p style="text-align: left;">A linkek színét állíthatjuk a style segítségével:
+            <br><br>-link<br><br>
+            -visited<br><br>
+            -hover<br><br>
+            -active<br><br>
+            példa:<br>
+            <img src="img/szin.png" alt="példák a szín beállításra" width="350px">
+        </p>
+        <p style="text-align: left;">Könyvjelzők segítségével lehet a wboldalon bellül lévő dolgokra hivatkozni a következő módon(pl):<br><br>
+        -h2 id=B1<br><br>
+        -a href="#B1 <a href="#B1">ugrás az elejére.</a>
+        </p>
+    </header>
+    </div>
+
+    <!--Képek-->
+    <div class="tab-content">
+
+
+    <header class="masodik">
+        <h2>Alapok</h2>
+
+        <p style="text-align: left;"><b>img</b> - megjelöli, hogy ez egy kép lessz</p>
+        <p style="text-align: left;"><b>src</b> - kijelöli, hogy honnan keresse a képet</p>
+        <p style="text-align: left;"><b>alt</b> - ki ír egy alternatív szöveget ha nem találja a képet</p>
+        <p style="text-align: left;"><b>width/height</b> - a kép magasságát és szélességét állítja </p>
+         <p style="text-align: left;"><b>src='/mappa/másik mappa/kép.png'</b> - Ha nem a Html mappájában van a kép amit keresünk akkor egy /-el vissza léphetünk </p>
+        <p style="text-align: left;"><b>float:left/right</b> - A képeket jobbra vagy balra igazíthatjuk </p>
+        </header>
+
+        <header class="masodik">
+        <h2>Extrák</h2>
+
+        <p style="text-align: left;">background-image - a style segítségével egy szövegnek vagy a veboldalnak a hátterévé alakít egy képet példa:</p>
+        <p style="background-image:url(img/kep.jpg);text-align: left;">p style="background-image:ur(kép mapp/kép)</p>
+        <p style="text-align: left;">ha nem akarjuk, hogy ismétlődjön a kép akkor használhatjuk a background-repeat: no repeat parancsot</p>
+        <p style="text-align: left;">Lehet eszköz méret szerint különböző képeket is használni a következő módon:<br>
+        <img src="img/Képernyőkép 2026-01-27 182901.png" alt="példa képek beállításra" width="400px"><br>Példa:<br>
+    <picture>
+        <source media="(min-width: 650px)" srcset="img/kutya.jpg">
+        <source media="(min-width: 465px)" srcset="img/macska.jpg">
+        <img src="img/teknos.jpg">
+    </picture></p>
+    </header>
+
+
+
+    </div>
+
+
+
+
+    <script>
+        function openTab(i){
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+        document.querySelectorAll('.tab')[i].classList.add('active');
+        document.querySelectorAll('.tab-content')[i].classList.add('active');
+        }
+
+        function check(input){
+        if(input.value.toLowerCase()===input.dataset.answer){
+        input.className="correct";
+        }else{
+        input.className="wrong";
+        }
+        }
+    </script>
+
+
+</body>
+</html>
